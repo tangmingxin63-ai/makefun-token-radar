@@ -1,0 +1,48 @@
+{
+  "runtime": "v22.23.5",
+  "browser": "158.0.8127.107",
+  "snapshot": "2026-11-14",
+  "rows": 196,
+  "watchlist": 40,
+  "early": 156,
+  "recordedTokens": 416,
+  "peerCount": 63,
+  "screens": [
+    {
+      "name": "01-board.jpg",
+      "bytes": 190830,
+      "width": 1360,
+      "height": 1040
+    },
+    {
+      "name": "02-detail.jpg",
+      "bytes": 199193,
+      "width": 1360,
+      "height": 1040
+    },
+    {
+      "name": "03-early-vaults.jpg",
+      "bytes": 189448,
+      "width": 1360,
+      "height": 1040
+    }
+  ],
+  "externalRequests": 0,
+  "checks": [
+    "coverage",
+    "rank descending",
+    "scenarios",
+    "pagination",
+    "search",
+    "protocol view",
+    "combined filters",
+    "recorded-token view",
+    "method dialog",
+    "empty state",
+    "mobile viewport"
+  ],
+  "runs": 2,
+  "board_sha256": "a73f32552b0cf637984d023731f5b4c29be105ce215a868ddb7e30d9e77754ef",
+  "dossier_sha256": "d7552f8d40af7f0063a7a6c34e0d189a6074c7edb94ebb1a41d16457ab5e465a",
+  "dossier_bytes": 802579
+}

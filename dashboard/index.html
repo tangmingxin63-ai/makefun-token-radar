@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fathom · Token Launch Radar</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="../data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main class="container">
+  <header class="header">
+    <div class="wordmark"><i aria-hidden="true"></i> FATHOM</div>
+    <span id="snapshot" class="snapshot"></span>
+  </header>
+  <section class="lead">
+    <div class="lead-copy">
+      <h1>Token launch<br>radar<span>.</span></h1>
+      <p>Compare implied circulating values, inspect the valuation drivers, and price an entry and exit before committing capital.</p>
+    </div>
+    <div class="metrics" aria-label="Snapshot summary">
+      <article><span>RANKED PROTOCOLS</span><strong id="ranked-count">—</strong><p id="scope-summary"></p></article>
+      <article><span>PEER BENCHMARK</span><strong id="peer-multiple">—</strong><p id="peer-summary"></p></article>
+    </div>
+  </section>
+  <section class="board" aria-label="Protocol rankings">
+    <div class="toolbar">
+      <div class="scopes" id="scopes" aria-label="Coverage filter">
+        <button type="button" data-scope="All" aria-pressed="true">All candidates</button>
+        <button type="button" data-scope="Watchlist" aria-pressed="false">Watchlist</button>
+        <button type="button" data-scope="Early" aria-pressed="false">Early</button>
+        <button type="button" data-scope="Live" aria-pressed="false">Recorded tokens</button>
+      </div>
+      <button class="method" id="show-method" type="button">Valuation method <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="filters">
+      <label class="search"><span>Find a protocol</span><input id="query" type="search" placeholder="Name, ticker or chain"></label>
+      <label><span>Segment</span><select id="sector"><option value="">All segments</option></select></label>
+      <label><span>Network</span><select id="network"><option value="">All networks</option></select></label>
+      <label><span>Sort by</span><select id="sort"><option value="value">Implied value</option><option value="tvl">TVL</option><option value="momentum">7-day TVL change</option><option value="age">Days listed</option><option value="name">Name A–Z</option></select></label>
+    </div>
+    <p class="results" id="result-label" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table aria-label="Ranked protocols">
+        <thead><tr><th scope="col" id="rank-head">Rank</th><th scope="col">Protocol</th><th scope="col">Segment / network</th><th scope="col" class="numeric">TVL</th><th scope="col" class="numeric" id="trend-head">7D TVL</th><th scope="col" class="numeric" id="value-head">Implied value</th></tr></thead>
+        <tbody id="protocols"></tbody>
+      </table>
+    </div>
+    <div class="pagination"><span id="page-range"></span><div><button id="previous" type="button">← Previous</button><button id="next" type="button">Next →</button></div></div>
+  </section>
+  <footer><span>Source: DefiLlama competition snapshot</span><span>Scenario values in USD · Registry coverage can be incomplete</span></footer>
+</main>
+<dialog id="method" aria-labelledby="method-title">
+  <div class="dialog-head"><div><p class="eyebrow">CALIBRATION</p><h2 id="method-title">Valuation method</h2></div><button type="button" class="close" aria-label="Close method">×</button></div>
+  <div class="dialog-body">
+    <p>Each implied value is TVL × peer multiple × capped seven-day growth factor × listing maturity factor.</p>
+    <p>Peers have a recorded token and at least $5M of both market cap and TVL. Their cap-to-TVL ratios are deduplicated and clipped to 0.06–5×. The segment's log median is blended with the global log median using n ÷ (n + 10).</p>
+    <p>Momentum ranges from 0.73× to 1.27×. Listing maturity rises from 0.80× to 1.10× across the first two years. Missing inputs get neutral factors and widen the scenario band. The lower and upper scenarios reflect peer dispersion. They are sensitivity bounds.</p>
+    <p>Watchlist means selected by the supplied registry. Early means selected from remaining records with no token field. Product assets may trade separately. The board estimates value conditional on a launch. It does not estimate whether or when one happens.</p>
+  </div>
+</dialog>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-head"><div><p class="eyebrow" id="detail-tag"></p><h2 id="detail-title"></h2><p id="detail-chain"></p></div><button type="button" class="close" aria-label="Close details">×</button></div>
+  <div class="dialog-body detail-body" id="detail-body"></div>
+</dialog>
+</body>
+</html>

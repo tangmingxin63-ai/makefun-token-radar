@@ -74,7 +74,7 @@ function paint() {
     button.addEventListener('click', () => detail(p, live));
     name.append(button);
     const category = tag('td', p.segment);
-    category.append(tag('span', p.chains[0] || '—', 'chain'));
+    category.append(tag('span', network || p.chains[0] || '—', 'chain'));
     const pct = p.week === null || p.week === undefined ? '—' : (p.week > 0 ? '+' : '') + p.week.toFixed(1) + '%';
     tr.append(
       tag('td', live ? 'Live' : String(p.rank).padStart(2,'0'), 'rank'),
